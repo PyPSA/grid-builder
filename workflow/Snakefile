@@ -44,9 +44,10 @@ include: "rules/utils.smk"
 # deep merge config into settings
 config = _deep_merge(internal, config)
 
-# dump config to a file for debugging
-with open("config_dump.yaml", "w") as f:
-    yaml.dump(config, f)
+
+# validate config against schema
+validate(config, workflow.source_path("internal/config.schema.yaml"))
+
 
 include: "rules/retrieve.smk"
 include: "rules/network.smk"
