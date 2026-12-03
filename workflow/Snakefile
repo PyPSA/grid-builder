@@ -57,5 +57,4 @@ include: "rules/plot.smk"
 rule all:
     default_target: True
     input:
-        "config_dump.yaml",
         rules.build_interactive_map.output,
