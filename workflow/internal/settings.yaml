@@ -1,2 +1,43 @@
 # Module settings that users cannot modify.
 # (Currently empty; add internal constants here as needed)
+countries:
+- BE
+
+retrieve:
+  source: geofabrik
+  force_redownload: false
+  target_date:
+  overpass_api:
+    url: "https://overpass-api.de/api/interpreter"
+    max_tries: 5
+    timeout: 600
+    user_agent:
+      project_name: "grid-builder"
+      email: ""
+      website: "https://github.com/pypsa/grid-builder"
+
+network:
+  include_relations: true
+  minimum_voltage_kv: 220.0
+  frequency_hz:
+    AC: 50.0
+    DC: 0.0
+  station_merge_radius_m: 500.0
+  remove_under_construction: true
+  remove_after: 2026-12-31
+
+regions:
+  BE:
+    network:
+
+interactive_map:
+  coordinate_decimals: 5
+  simplify_geometries:
+    enable: true
+    stations_m: 100.0
+    buses_polygon_m: 5.0
+    lines_m: 30.0
+
+crs:
+  geo: "EPSG:4326"
+  distance: "EPSG:3035"
