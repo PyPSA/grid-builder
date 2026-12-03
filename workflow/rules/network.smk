@@ -43,7 +43,7 @@ rule clean:
         "../envs/module.yaml"
     threads: 1
     params:
-        countries=[_schema.get_region_tuple(c).short for c in config["countries"]],
+        countries=config["countries"],
         network=config["network"],
         regions=config["regions"],
         crs=config["crs"],
