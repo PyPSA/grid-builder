@@ -1,3 +1,5 @@
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: ConfigSchema
 additionalProperties: false
 description: Top-level grid-builder config.
 properties:
@@ -137,7 +139,6 @@ properties:
                 - type: 'null'
                 default:
           - type: 'null'
-          default:
     description: Country-specific network overrides loaded from config/regions
     type: object
   interactive_map:

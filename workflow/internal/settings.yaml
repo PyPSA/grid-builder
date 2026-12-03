@@ -24,11 +24,9 @@ network:
     DC: 0.0
   station_merge_radius_m: 500.0
   remove_under_construction: true
-  remove_after: 2026-12-31
+  remove_after: "2026-12-31"
 
-regions:
-  BE:
-    network:
+regions: {}
 
 interactive_map:
   coordinate_decimals: 5
