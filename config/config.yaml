@@ -27,7 +27,9 @@ network:
   remove_under_construction: true
   remove_after: 2026-12-31
 
-regions: {}
+regions:
+  BE:
+    network: {}
 
 interactive_map:
   coordinate_decimals: 5

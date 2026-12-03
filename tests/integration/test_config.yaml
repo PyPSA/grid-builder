@@ -9,3 +9,6 @@ grid_builder:
 
   network:
     include_relations: false
+
+  regions:
+    benin: {}
