@@ -31,6 +31,7 @@ from _helpers import BUS_TOL, configure_logging, load_internal_yaml
 from shapely.algorithms.polylabel import polylabel
 from shapely.geometry import LineString, MultiLineString, Point, Polygon
 from shapely.ops import linemerge, unary_union
+from earth_osm.regions import get_region_tuple
 
 if TYPE_CHECKING:
     snakemake: Any
@@ -1224,6 +1225,7 @@ if __name__ == "__main__":
         snakemake = mock_snakemake("clean")
 
     configure_logging(snakemake.log[0])
+    [get_region_tuple(c).short for c in snakemake.params.countries]
     inputs = {name: list(paths) for name, paths in snakemake.input.items()}
     buses, polygons, lines = clean(
         inputs,

@@ -43,13 +43,11 @@ requests = ">=2,<3"
 shapely = ">=2,<3"
 
 [environments]
-default = { features = ["module"], solve-group = "default" }
 module = { features = ["module"], no-default-feature = true, solve-group = "default" }
 
 [tasks]
 test = {cmd = "pytest tests"}
 test-integration = {cmd = "pytest tests/integration_test.py"}
-generate-config = {cmd = "python workflow/scripts/_schema.py"}
 check-python = {cmd = "ruff check workflow/scripts tests scripts && ruff format --check workflow/scripts tests scripts && mypy workflow/scripts"}
 check-workflow = {cmd = "snakefmt --check workflow tests/integration/Snakefile && snakemake --lint --snakefile workflow/Snakefile && snakemake --lint --snakefile tests/integration/Snakefile"}
 lint = {depends-on = ["check-python", "check-workflow"]}
