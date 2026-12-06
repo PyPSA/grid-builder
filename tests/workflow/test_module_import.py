@@ -11,14 +11,13 @@ from pathlib import Path
 from threading import Thread
 
 import pytest
-
 from workflow.scripts._schema import generate_region_index
 
 
 @pytest.fixture
 def remote_module(tmp_path):
     """Serve only module sources, with a fresh URL and cache for each test."""
-    repository = Path(__file__).resolve().parents[1]
+    repository = Path(__file__).resolve().parents[2]
     source = tmp_path / "source"
     for directory in ("workflow", "config"):
         shutil.copytree(repository / directory, source / directory)
@@ -75,7 +74,7 @@ def test_module_execution(tmp_path, remote_module, remote, backend):
     source = (
         remote_url
         if remote
-        else str(Path(__file__).resolve().parents[1] / "workflow/Snakefile")
+        else str(Path(__file__).resolve().parents[2] / "workflow/Snakefile")
     )
     (workdir / "Snakefile").write_text(
         f"""import sys
@@ -200,7 +199,7 @@ rule all:
 
 def test_region_manifest(tmp_path):
     """Every shipped regional default must be available to remote consumers."""
-    regions = Path(__file__).resolve().parents[1] / "config/regions"
+    regions = Path(__file__).resolve().parents[2] / "config/regions"
     generated = tmp_path / "index.yaml"
     generate_region_index(regions, generated)
     assert generated.read_text() == (regions / "index.yaml").read_text(), (

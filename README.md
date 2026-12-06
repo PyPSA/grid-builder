@@ -18,7 +18,7 @@ infrastructure and building a generic high-voltage AC network. It follows the
 imported into another Snakemake workflow or run on its own.
 
 For more information, consult the [Modelblocks documentation](https://modelblocks.readthedocs.io/en/latest/),
-the [integration example](./tests/integration/Snakefile), and the
+the [integration example](./tests/modelblocks/integration/Snakefile), and the
 [Snakemake modularisation documentation](https://snakemake.readthedocs.io/en/stable/snakefiles/modularization.html).
 
 ## Overview
@@ -169,7 +169,7 @@ After changing dependencies export the execution
 environment for module users:
 
 ```shell
-pixi run --locked export-snakemake-env module
+pixi run export-snakemake-env module
 ```
 
 This writes `workflow/envs/module.yaml` and package pins from `pixi.lock` for
@@ -192,7 +192,7 @@ tests use synthetic OSM data and a local mock Overpass server.
 The live integration test retrieves Benin's OSM extract and runs the workflow
 in its exported Conda environment. It requires internet access for the data
 and, on the first run, environment installation. Conda environments are cached
-between runs. Test logs are retained in `tests/integration/logs`.
+between runs. Test logs are retained in `tests/modelblocks/integration/logs`.
 
 To run only the integration checks:
 
@@ -204,7 +204,7 @@ To run the example consuming workflow manually:
 
 ```shell
 pixi shell
-cd tests/integration/
+cd tests/modelblocks/integration/
 snakemake --use-conda --cores 2
 ```
 

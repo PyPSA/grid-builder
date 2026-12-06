@@ -8,7 +8,7 @@ module grid_builder:
         logs="logs/grid-builder",
         results="results/grid-builder",
     snakefile:
-        "../../workflow/Snakefile"
+        "../../../workflow/Snakefile"
     config:
         config["grid_builder"]
 
@@ -21,3 +21,8 @@ rule all:
     input:
         rules.grid_builder_build_network.output,
         rules.grid_builder_build_interactive_map.output,
+
+
+rule all_grid_builder:
+    input:
+        rules.grid_builder_retrieve_osm_all.input,

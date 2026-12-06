@@ -2,6 +2,7 @@
 # This workflow helps standardise integration tests across data modules
 name: Pull Request CI tests for Modelblocks data modules
 on:
+  workflow_dispatch:
   pull_request:
     branches:
       - "main"
@@ -31,7 +32,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: integration-test-logs-${{ matrix.os }}
-          path: tests/integration/logs
+          path: tests/modelblocks/integration/logs
           if-no-files-found: ignore
           retention-days: 30
       - name: Fail if integration or linting failed
