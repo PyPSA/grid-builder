@@ -169,7 +169,7 @@ After changing dependencies export the execution
 environment for module users:
 
 ```shell
-pixi run --locked export-snakemake-env module
+pixi run export-snakemake-env module
 ```
 
 This writes `workflow/envs/module.yaml` and package pins from `pixi.lock` for
