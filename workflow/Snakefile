@@ -12,6 +12,7 @@ workflow.source_path("scripts/_helpers.py")
 for filename in ("colors.yaml", "tag_corrections.yaml"):
     workflow.source_path(f"internal/{filename}")
 
+
 # Retrieval paths and public outputs can be rewired by a consuming workflow.
 pathvars:
     osm_retrieve="<resources>/automatic/retrieve",
@@ -35,11 +36,14 @@ pathvars:
 # Default configuration file generated from pydantic schema.
 configfile: workflow.source_path("../config/config.yaml")
 
+
 # Load internal settings separately so users cannot modify them.
 with open(workflow.source_path("internal/settings.yaml"), "r") as f:
     internal = yaml.safe_load(f)
 
+
 include: "rules/utils.smk"
+
 
 # deep merge config into settings
 config = _deep_merge(internal, config)
