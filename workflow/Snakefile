@@ -56,5 +56,13 @@ include: "rules/plot.smk"
 
 rule all:
     default_target: True
-    input:
-        rules.build_interactive_map.output,
+    output:
+        "INVALID",
+    log:
+        stderr="<logs>/all.stderr",
+    conda:
+        "envs/module.yaml"
+    message:
+        "ERROR: Invalid `rule all:` call"
+    shell:
+        'echo "This workflow must be called as a snakemake module." > {log.stderr}'
