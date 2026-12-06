@@ -20,7 +20,7 @@ from clio_tools.data_module import ModuleInterface
 @pytest.fixture(scope="module")
 def module_path():
     """Parent directory of the project."""
-    return Path(__file__).parent.parent
+    return Path(__file__).parents[2]
 
 
 def test_interface_file(module_path):
@@ -39,7 +39,7 @@ def test_interface_file(module_path):
         "config/config.yaml",
         "workflow/internal/config.schema.yaml",
         "config/examples/config.BE-NL.yaml",
-        "tests/integration/Snakefile",
+        "tests/modelblocks/integration/Snakefile",
     ],
 )
 def test_standard_file_existance(module_path, file):
@@ -49,7 +49,7 @@ def test_standard_file_existance(module_path, file):
 
 def test_snakemake_integration_testing(module_path):
     """Run retrieval from scratch in its Conda environment and validate outputs."""
-    log_dir = module_path / "tests/integration/logs"
+    log_dir = module_path / "tests/modelblocks/integration/logs"
     log_dir.mkdir(parents=True, exist_ok=True)
     run_log = log_dir / "integration.log"
     conda_prefix = module_path / ".snakemake/conda"
@@ -73,7 +73,7 @@ def test_snakemake_integration_testing(module_path):
                         "-m",
                         "snakemake",
                         "--snakefile",
-                        str(module_path / "tests/integration/Snakefile"),
+                        str(module_path / "tests/modelblocks/integration/Snakefile"),
                         "--directory",
                         str(workdir),
                         "--use-conda",

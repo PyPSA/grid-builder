@@ -8,7 +8,7 @@ module grid_builder:
         logs="logs/grid-builder",
         results="results/grid-builder",
     snakefile:
-        "../../workflow/Snakefile"
+        "../../../workflow/Snakefile"
     config:
         config["grid_builder"]
 

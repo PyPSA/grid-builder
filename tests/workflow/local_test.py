@@ -10,7 +10,7 @@ Important things to consider:
 import subprocess
 from pathlib import Path
 
-MODULE_PATH = Path(__file__).parents[1]
+MODULE_PATH = Path(__file__).parents[2]
 
 
 def test_build_interactive_map():

@@ -9,7 +9,7 @@ import yaml
 
 def test_exported_environments_match_lock():
     """Prevent stale platform pins or manifest dependencies reaching consumers."""
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     manifest = tomllib.loads((root / "pixi.toml").read_text())
     lock = yaml.safe_load((root / "pixi.lock").read_text())
     environment = lock["environments"]["module"]
@@ -38,7 +38,7 @@ def test_exported_environments_match_lock():
 
 def test_export_to_custom_directory(tmp_path):
     """Support the same export command used by ModelBlocks integration tests."""
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     outdir = tmp_path / "exported environments"
     subprocess.run(
         ["pixi", "run", "--locked", "export-snakemake-env", "module", str(outdir)],

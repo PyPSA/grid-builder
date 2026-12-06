@@ -46,10 +46,10 @@ shapely = ">=2,<3"
 module = { features = ["module"], no-default-feature = true, solve-group = "default" }
 
 [tasks]
-test = {cmd = "pytest tests --ignore=tests/local_test.py"}
-test-integration = {cmd = "pytest tests/integration_test.py"}
-check-python = {cmd = "ruff check workflow/scripts tests scripts && ruff format --check workflow/scripts tests scripts && mypy workflow/scripts"}
-check-workflow = {cmd = "snakefmt --check workflow tests/integration/Snakefile && snakemake --lint --snakefile workflow/Snakefile && snakemake --lint --snakefile tests/integration/Snakefile"}
+test = {cmd = "pytest tests/modelblocks"}
+test-integration = {cmd = "pytest tests/modelblocks/integration_test.py"}
+check-python = {cmd = "ruff check workflow/scripts tests && ruff format --check workflow/scripts tests && mypy workflow/scripts"}
+check-workflow = {cmd = "snakefmt --check workflow tests/modelblocks/integration/Snakefile && snakemake --lint --snakefile workflow/Snakefile && snakemake --lint --snakefile tests/modelblocks/integration/Snakefile"}
 lint = {depends-on = ["check-python", "check-workflow"]}
 
 [tasks.export-snakemake-env]
