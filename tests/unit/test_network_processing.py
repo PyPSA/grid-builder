@@ -11,6 +11,7 @@ from workflow.scripts.clean import (
     _apply_corrections,
     _filter_by_voltage,
     _region_ac_hz,
+    _region_min_voltage,
     clean,
 )
 
@@ -34,21 +35,35 @@ _GEO_CRS = "EPSG:4326"
 _DISTANCE_CRS = "EPSG:3035"
 
 
-def test_region_ac_hz_handles_null_frequency_override():
-    """A country with no override still resolves.
+def test_region_ac_hz_handles_missing_or_null_overrides():
+    """A country with no override falls back to the network default.
 
-    Its ``regions`` entry carries an explicit ``frequency_hz: None`` key
-    (not a missing key) — the real shape
-    ``RegionalNetworkConfig.model_dump()`` produces for any country without
-    a regional frequency override.
+    Covers an empty ``network: {}`` block, an explicit ``frequency_hz: None``
+    (as schema defaults produce), and a country absent from ``regions``.
     """
-    regions = {"BE": {"minimum_voltage_kv": None, "frequency_hz": None}}
-    assert _region_ac_hz("BE", _NETWORK, regions) == "50"
+    assert _region_ac_hz("BE", _NETWORK, {"BE": {"network": {}}}) == "50"
+    regions_null = {
+        "BE": {"network": {"minimum_voltage_kv": None, "frequency_hz": None}}
+    }
+    assert _region_ac_hz("BE", _NETWORK, regions_null) == "50"
+    assert _region_ac_hz("NL", _NETWORK, {}) == "50"
 
     regions_us = {
-        "US": {"minimum_voltage_kv": None, "frequency_hz": {"AC": 60.0, "DC": None}}
+        "US": {
+            "network": {
+                "minimum_voltage_kv": None,
+                "frequency_hz": {"AC": 60.0, "DC": None},
+            }
+        }
     }
     assert _region_ac_hz("US", _NETWORK, regions_us) == "60"
+
+
+def test_region_min_voltage_uses_regional_override():
+    """``regions.<country>.network.minimum_voltage_kv`` overrides the network default."""
+    regions = {"BR": {"network": {"minimum_voltage_kv": 60}}, "BE": {"network": {}}}
+    assert _region_min_voltage("BR", _NETWORK, regions) == 60_000
+    assert _region_min_voltage("BE", _NETWORK, regions) == 220_000
 
 
 def test_apply_corrections_exact_matches_whole_value_only():

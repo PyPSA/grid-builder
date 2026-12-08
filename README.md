@@ -58,12 +58,11 @@ Data processing steps:
 ## Configuration
 
 Consult the [configuration README](./config/README.md) and
-[default configuration](./config/config.yaml) for retrieval options, network
+[default configuration](./workflow/internal/settings.yaml) for retrieval options, network
 settings, regional overrides, and local configuration.
 
-Configuration is validated with Pydantic. The same models generate the
-[JSON Schema in YAML format](./workflow/internal/config.schema.yaml) describing
-the available options.
+Configuration is validated against a schema, defined in
+[config.schema.yaml](./workflow/internal/config.schema.yaml).
 
 ## Input / output structure
 
@@ -94,9 +93,7 @@ working directory. Logs use `<logs>/`, with a separate retrieval log per country
 
 ### Importing into another workflow
 
-The host environment needs Python 3.12, Snakemake >=9.27, `pydantic >=2`,
-`ruamel.yaml >=0.18`, `pyyaml >=6,<7`, and `earth-osm >=3.0.2` to load and validate
-the module. Rule dependencies are installed separately by `--use-conda`.
+The host environment needs Snakemake >=9.19.0 to import the module.
 
 Create `config/modules/grid_builder.yaml` with the module configuration:
 
@@ -159,7 +156,7 @@ install the development environment:
 ```shell
 git clone https://github.com/pypsa/grid-builder.git
 cd grid-builder
-pixi install --locked
+pixi install --all
 ```
 
 This is a multi-environment project; see [pixi.toml](./pixi.toml):
@@ -168,11 +165,10 @@ This is a multi-environment project; see [pixi.toml](./pixi.toml):
   dependencies needed by unit tests.
 - `module`: execution dependencies used by Snakemake rules.
 
-After changing dependencies, update the lock file and export the execution
+After changing dependencies export the execution
 environment for module users:
 
 ```shell
-pixi lock
 pixi run --locked export-snakemake-env module
 ```
 
@@ -180,20 +176,13 @@ This writes `workflow/envs/module.yaml` and package pins from `pixi.lock` for
 Linux (`linux-64`), macOS (`osx-arm64`), and Windows (`win-64`). The export command
 also accepts an optional output directory after `module`.
 
-To regenerate the default configuration, schemas, and regional-file index after
-changing the Pydantic models or adding or removing regional config files:
-
-```shell
-pixi run --locked generate-config
-```
-
 ## Testing
 
 Run the checks and test suite:
 
 ```shell
-pixi run --locked lint
-pixi run --locked test
+pixi run lint
+pixi run test
 ```
 
 The suite covers configuration validation, network processing, local and HTTP
@@ -208,7 +197,7 @@ between runs. Test logs are retained in `tests/integration/logs`.
 To run only the integration checks:
 
 ```shell
-pixi run --locked test-integration
+pixi run test-integration
 ```
 
 To run the example consuming workflow manually:

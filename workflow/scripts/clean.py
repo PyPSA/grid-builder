@@ -28,6 +28,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 from _helpers import BUS_TOL, configure_logging, load_internal_yaml
+from earth_osm.regions import get_region_tuple
 from shapely.algorithms.polylabel import polylabel
 from shapely.geometry import LineString, MultiLineString, Point, Polygon
 from shapely.ops import linemerge, unary_union
@@ -941,11 +942,16 @@ def _import_substations(
 # ---------------------------------------------------------------------------
 
 
+def _region_network(country: str, regions: dict[str, Any]) -> dict[str, Any]:
+    """The `regions.<country>.network` overrides for `country`. `{}` if the region or its `network` key is absent."""
+    return regions.get(country, {}).get("network", {})
+
+
 def _region_min_voltage(
     country: str, network: dict[str, Any], regions: dict[str, Any]
 ) -> float:
     """Minimum AC voltage [V] for ``country``: its regional override, else the network default."""
-    override = regions.get(country, {}).get("minimum_voltage_kv")
+    override = _region_network(country, regions).get("minimum_voltage_kv")
     kv = override if override is not None else network["minimum_voltage_kv"]
     return float(kv) * 1000  # kV -> V
 
@@ -964,7 +970,7 @@ def _region_ac_hz(
     ``frequency=0`` worldwide, so unlike AC (50 Hz vs 60 Hz by continent)
     it isn't something a region should need to change.
     """
-    frequency_override = regions.get(country, {}).get("frequency_hz") or {}
+    frequency_override = _region_network(country, regions).get("frequency_hz") or {}
     override = frequency_override.get("AC")
     hz = override if override is not None else network["frequency_hz"]["AC"]
     return _format_hz(hz)
@@ -1224,6 +1230,7 @@ if __name__ == "__main__":
         snakemake = mock_snakemake("clean")
 
     configure_logging(snakemake.log[0])
+    countries = [get_region_tuple(c).short for c in snakemake.params.countries]
     inputs = {name: list(paths) for name, paths in snakemake.input.items()}
     buses, polygons, lines = clean(
         inputs,
@@ -1234,7 +1241,7 @@ if __name__ == "__main__":
             path: country
             for paths in inputs.values()
             if paths
-            for path, country in zip(paths, snakemake.params.countries, strict=True)
+            for path, country in zip(paths, countries, strict=True)
         },
     )
     logger.info(

@@ -11,7 +11,6 @@ from pathlib import Path
 from threading import Thread
 
 import pytest
-
 from workflow.scripts._schema import generate_region_index
 
 
@@ -101,7 +100,7 @@ assert scripts._helpers.parent_marker == "parent helper"
 assert "rewired/US/lines.json" in rules.grid_retrieve_osm_all.input
 if {backend!r} == "geofabrik":
     assert rules.grid_retrieve_osm_pbf.params.data_dir == "custom/resources/automatic/earth-osm"
-assert grid.config["regions"]["US"]["frequency_hz"]["AC"] == 60
+assert grid.config["regions"]["US"]["network"]["frequency_hz"]["AC"] == 60
 
 rule parent_probe:
     output: "parent.txt"
