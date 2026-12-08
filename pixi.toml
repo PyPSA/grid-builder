@@ -46,7 +46,7 @@ shapely = ">=2,<3"
 pytest = ">=8.3.5"
 
 [feature.testing.tasks]
-test-unit = {cmd = "pytest tests/unit/", default-environment = "unit-test"}
+test-unit = {cmd = "pytest tests/unit/", default-environment = "unit-testing"}
 
 [environments]
 module = { features = ["module"], no-default-feature = true, solve-group = "module" }
