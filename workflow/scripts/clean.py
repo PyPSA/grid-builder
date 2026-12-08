@@ -1225,7 +1225,7 @@ if __name__ == "__main__":
         snakemake = mock_snakemake("clean")
 
     configure_logging(snakemake.log[0])
-    [get_region_tuple(c).short for c in snakemake.params.countries]
+    countries = [get_region_tuple(c).short for c in snakemake.params.countries]
     inputs = {name: list(paths) for name, paths in snakemake.input.items()}
     buses, polygons, lines = clean(
         inputs,
@@ -1236,7 +1236,7 @@ if __name__ == "__main__":
             path: country
             for paths in inputs.values()
             if paths
-            for path, country in zip(paths, snakemake.params.countries, strict=True)
+            for path, country in zip(paths, countries, strict=True)
         },
     )
     logger.info(
