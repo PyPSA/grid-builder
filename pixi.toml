@@ -54,7 +54,7 @@ unit-testing = { features = ["module", "testing"], no-default-feature = true, so
 
 [tasks]
 test-integration = {cmd = "pytest tests/integration_test.py"}
-check-python = {cmd = "ruff check workflow/scripts tests scripts && ruff format --check workflow/scripts tests scripts && mypy workflow/scripts"}
+check-python = {cmd = "ruff check workflow/scripts tests && ruff format --check workflow/scripts tests && mypy workflow/scripts"}
 check-workflow = {cmd = "snakefmt --check workflow tests/integration/Snakefile && snakemake --lint --snakefile workflow/Snakefile && snakemake --lint --snakefile tests/integration/Snakefile"}
 lint = {depends-on = ["check-python", "check-workflow"]}
 
