@@ -39,5 +39,5 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Fail if integration or linting failed
-        if: ${{ steps.tests.outcome == 'failure' || steps.linting.outcome == 'failure' }}
+        if: ${{ steps.test_integration.outcome == 'failure' || steps.test_unit.outcome == 'failure' || steps.linting.outcome == 'failure' }}
         run: exit 1
