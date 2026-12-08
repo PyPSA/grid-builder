@@ -41,7 +41,11 @@ with open(workflow.source_path("internal/settings.yaml"), "r") as f:
 
 include: "rules/utils.smk"
 
-# deep merge config into settings
+# merge regional config into internal settings
+region_configs = load_config_regions()
+internal = _deep_merge(internal, region_configs)
+
+# deep merge config into internal settings
 config = _deep_merge(internal, config)
 
 
