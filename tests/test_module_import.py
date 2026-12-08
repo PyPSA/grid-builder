@@ -11,7 +11,6 @@ from pathlib import Path
 from threading import Thread
 
 import pytest
-
 from workflow.scripts._schema import generate_region_index
 
 

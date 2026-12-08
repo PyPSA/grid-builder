@@ -28,10 +28,10 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 from _helpers import BUS_TOL, configure_logging, load_internal_yaml
+from earth_osm.regions import get_region_tuple
 from shapely.algorithms.polylabel import polylabel
 from shapely.geometry import LineString, MultiLineString, Point, Polygon
 from shapely.ops import linemerge, unary_union
-from earth_osm.regions import get_region_tuple
 
 if TYPE_CHECKING:
     snakemake: Any
@@ -943,8 +943,7 @@ def _import_substations(
 
 
 def _region_network(country: str, regions: dict[str, Any]) -> dict[str, Any]:
-    """The `regions.<country>.network` overrides for `country`.
-    `{}` if the region or its `network` key is absent."""
+    """The `regions.<country>.network` overrides for `country`. `{}` if the region or its `network` key is absent."""
     return regions.get(country, {}).get("network", {})
 
 
