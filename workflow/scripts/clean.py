@@ -942,11 +942,17 @@ def _import_substations(
 # ---------------------------------------------------------------------------
 
 
+def _region_network(country: str, regions: dict[str, Any]) -> dict[str, Any]:
+    """The `regions.<country>.network` overrides for `country`.
+    `{}` if the region or its `network` key is absent."""
+    return regions.get(country, {}).get("network", {})
+
+
 def _region_min_voltage(
     country: str, network: dict[str, Any], regions: dict[str, Any]
 ) -> float:
     """Minimum AC voltage [V] for ``country``: its regional override, else the network default."""
-    override = regions.get(country, {}).get("minimum_voltage_kv")
+    override = _region_network(country, regions).get("minimum_voltage_kv")
     kv = override if override is not None else network["minimum_voltage_kv"]
     return float(kv) * 1000  # kV -> V
 
@@ -965,7 +971,7 @@ def _region_ac_hz(
     ``frequency=0`` worldwide, so unlike AC (50 Hz vs 60 Hz by continent)
     it isn't something a region should need to change.
     """
-    frequency_override = regions.get(country, {}).get("frequency_hz") or {}
+    frequency_override = _region_network(country, regions).get("frequency_hz") or {}
     override = frequency_override.get("AC")
     hz = override if override is not None else network["frequency_hz"]["AC"]
     return _format_hz(hz)

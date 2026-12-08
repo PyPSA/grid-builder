@@ -113,33 +113,42 @@ properties:
   regions:
     additionalProperties:
       additionalProperties: false
-      description: Optional country-specific overrides loaded from config/regions.
+      description: Settings for a single region, keyed by its region code (e.g. BE).
+      type: object
       properties:
-        minimum_voltage_kv:
-          anyOf:
-          - exclusiveMinimum: 0
-            type: number
-          - type: 'null'
-          default:
-        frequency_hz:
-          anyOf:
-          - additionalProperties: false
-            description: Optional per-country AC/DC override; unset fields fall back to network.frequency_hz.
-            properties:
-              AC:
-                anyOf:
-                - exclusiveMinimum: 0
-                  type: number
-                - type: 'null'
-                default:
-              DC:
-                anyOf:
-                - minimum: 0
-                  type: number
-                - type: 'null'
-                default:
-          - type: 'null'
-    description: Country-specific network overrides loaded from config/regions
+        network:
+          additionalProperties: false
+          description: Optional region-specific overrides of the global network settings; unset fields fall back to network.
+          type: object
+          default: {}
+          properties:
+            minimum_voltage_kv:
+              anyOf:
+              - exclusiveMinimum: 0
+                type: number
+              - type: 'null'
+              default:
+            frequency_hz:
+              anyOf:
+              - additionalProperties: false
+                description: Optional per-region AC/DC override; unset fields fall back to network.frequency_hz.
+                type: object
+                properties:
+                  AC:
+                    anyOf:
+                    - exclusiveMinimum: 0
+                      type: number
+                    - type: 'null'
+                    default:
+                  DC:
+                    anyOf:
+                    - minimum: 0
+                      type: number
+                    - type: 'null'
+                    default:
+              - type: 'null'
+    default: {}
+    description: Region-specific overrides loaded from workflow/internal/regions, keyed by region code
     type: object
   interactive_map:
     additionalProperties: false
